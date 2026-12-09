@@ -38,7 +38,17 @@
       "Bash(git commit *)",
       "Bash(git push *)",
       "Bash(git amend *)",
-      "Bash(gh api *)"
+      "Bash(gh api *)",
+      "Bash(curl -sI http://127.0.0.1:5173/)",
+      "Bash('/Applications/Google Chrome.app/Contents/MacOS/Google Chrome' --version)",
+      "Bash(node /tmp/calicopy-check.mjs)",
+      "Bash(pkill -f \"remote-debugging-port=9222\")",
+      "Bash(echo \"EXIT:$?\")",
+      "Bash(git check-ignore *)"
+    ],
+    "additionalDirectories": [
+      "/tmp",
+      "/private/tmp"
     ]
   }
 }
