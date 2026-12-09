@@ -50,6 +50,43 @@ button:focus-visible {
   color: white;
 }
 
+/* Hero backdrop: the illustration anchored to the right on wide screens,
+   with the same base tone filling the rest of the viewport so the two halves
+   read as one surface. Narrow viewports keep the full-bleed treatment. */
+.hero-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+  /* Matches the illustration's own backdrop so the panel and the video read
+     as one continuous surface. */
+  background: #e9e9e5;
+}
+
+.hero-backdrop video {
+  position: absolute;
+  inset-block: 0;
+  right: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 70% center;
+}
+
+.hero-backdrop__shade {
+  position: absolute;
+  inset: 0;
+  background: rgba(24, 40, 45, 0.52);
+}
+
+@media (min-width: 1024px) {
+  .hero-backdrop video {
+    width: 58%;
+    object-position: center;
+  }
+}
+
 @keyframes blink {
   50% {
     opacity: 0;

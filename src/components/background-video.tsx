@@ -78,11 +78,9 @@ export function BackgroundVideo() {
   }, []);
 
   return (
-    <>
+    <div className="hero-backdrop" aria-hidden="true">
       <video
         ref={videoRef}
-        className="pointer-events-none fixed inset-0 z-0 h-full w-full object-cover"
-        style={{ objectPosition: "70% center" }}
         src={calicoVideo}
         playsInline
         muted
@@ -90,10 +88,9 @@ export function BackgroundVideo() {
         preload="auto"
         disablePictureInPicture
         disableRemotePlayback
-        aria-hidden="true"
         tabIndex={-1}
       />
-      <div className="pointer-events-none fixed inset-0 z-[1] bg-[#18282d]/[0.52]" aria-hidden="true" />
-    </>
+      <div className="hero-backdrop__shade" />
+    </div>
   );
 }

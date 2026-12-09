@@ -45,9 +45,12 @@ export function Hero() {
   return (
     <main
       id="top"
-      className="relative z-[2] flex h-[100svh] min-h-[480px] flex-col justify-end overflow-hidden px-5 pb-[calc(2.5rem+env(safe-area-inset-bottom))] sm:px-8 md:justify-center md:px-10 md:pb-0"
+      className="relative z-[2] flex h-[100svh] min-h-[480px] flex-col justify-end overflow-hidden px-5 pb-[calc(2.5rem+env(safe-area-inset-bottom))] sm:px-8 md:justify-center md:px-10 md:pb-0 lg:px-14"
     >
-      <section className="hero-content relative z-10 w-full max-w-[650px]" aria-labelledby="hero-heading">
+      <section
+        className="hero-content relative z-10 w-full max-w-[650px] lg:max-w-[560px]"
+        aria-labelledby="hero-heading"
+      >
         <p className="aria-copy pointer-events-none mb-5 select-none text-[clamp(17px,1.8vw,22px)] leading-[1.32] font-normal sm:mb-6">
           <span id="hero-heading" className="sr-only">
             Hey there, meet A.R.I.A. {INTRO}
