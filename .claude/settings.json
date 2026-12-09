@@ -34,7 +34,11 @@
       "Bash(curl -sf http://127.0.0.1:5173/)",
       "Bash(open -a \"Google Chrome\" \"http://127.0.0.1:5173/\")",
       "Bash(git remote *)",
-      "Bash(git add *)"
+      "Bash(git add *)",
+      "Bash(git commit *)",
+      "Bash(git push *)",
+      "Bash(git amend *)",
+      "Bash(gh api *)"
     ]
   }
 }
