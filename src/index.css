@@ -1,0 +1,188 @@
+@import "tailwindcss";
+
+:root {
+  color-scheme: light;
+  --page-bg: #e7e8e3;
+  --ink: #28363b;
+  --paper: #fffefa;
+  --font-heading: "Helvetica Neue", Arial, sans-serif;
+  --font-body: "Helvetica Neue", Arial, sans-serif;
+  font-family: var(--font-body);
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  width: 100%;
+  min-width: 320px;
+  min-height: 100%;
+  margin: 0;
+}
+
+body {
+  min-height: 100vh;
+  overflow: hidden;
+  background: var(--page-bg);
+  color: var(--paper);
+}
+
+button,
+a {
+  -webkit-tap-highlight-color: transparent;
+}
+
+a:focus-visible,
+button:focus-visible {
+  outline: 2px solid var(--paper);
+  outline-offset: 4px;
+}
+
+::selection {
+  background: rgba(232, 161, 83, 0.42);
+  color: white;
+}
+
+@keyframes blink {
+  50% {
+    opacity: 0;
+  }
+}
+
+@keyframes settle-frame {
+  from {
+    opacity: 0.4;
+    filter: blur(1.5px);
+  }
+  to {
+    opacity: 1;
+    filter: blur(0);
+  }
+}
+
+.aria-copy {
+  color: var(--paper);
+  filter: blur(4px);
+  transition: filter 900ms ease;
+}
+
+.aria-copy:focus-within,
+.hero-content:hover .aria-copy {
+  filter: blur(0);
+}
+
+.hero-content {
+  animation: settle-frame 1100ms ease-out both;
+}
+
+.pill {
+  min-height: 42px;
+  border-radius: 999px;
+  padding: 0.3em 1.15em;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75em;
+  margin: 0.2em 0.28em 0.4em 0;
+  font-size: clamp(13px, 1.05vw, 15px);
+  font-weight: 500;
+  line-height: 1;
+  text-decoration: none;
+  white-space: nowrap;
+  transition:
+    color 180ms ease,
+    background-color 180ms ease,
+    border-color 180ms ease,
+    opacity 180ms ease,
+    transform 180ms ease;
+}
+
+.pill-download {
+  border: 1px solid rgba(40, 54, 59, 0.14);
+  background: var(--paper);
+  color: var(--ink);
+}
+
+.pill-download:hover {
+  border-color: var(--ink);
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.pill-contact {
+  border: 1px solid rgba(255, 254, 250, 0.94);
+  background: transparent;
+  color: var(--paper);
+  cursor: pointer;
+  font: inherit;
+  font-size: clamp(13px, 1.05vw, 15px);
+}
+
+.pill-contact:hover {
+  background: var(--paper);
+  color: var(--ink);
+}
+
+.pill-contact svg {
+  flex: 0 0 auto;
+}
+
+.hero-actions {
+  opacity: 0;
+  transform: translateY(8px);
+  transition:
+    opacity 400ms ease,
+    transform 400ms ease;
+}
+
+.hero-actions.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.type-cursor {
+  display: inline-block;
+  width: 2px;
+  height: 1.08em;
+  margin-left: 2px;
+  vertical-align: -0.12em;
+  background: var(--paper);
+  animation: blink 1s step-end infinite;
+}
+
+@media (max-width: 767px) {
+  body {
+    overflow: hidden;
+  }
+
+  .aria-copy {
+    filter: blur(2px);
+  }
+
+  .hero-content:hover .aria-copy,
+  .aria-copy:focus-within {
+    filter: blur(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  .aria-copy {
+    filter: blur(0);
+  }
+}
