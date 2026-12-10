@@ -154,7 +154,7 @@ button:focus-visible {
 }
 
 .pill-contact {
-  border: 1px solid rgba(255, 254, 250, 0.94);
+  /* border: 1px solid rgba(255, 254, 250, 0.94); */
   background: transparent;
   color: var(--paper);
   cursor: pointer;
